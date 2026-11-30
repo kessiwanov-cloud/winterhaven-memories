@@ -729,3 +729,89 @@ footer h4 {
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================
+   WINTERHAVEN – DESIGN-FEINSCHLIFF
+   ========================================= */
+
+/* Einleitung zentrieren */
+
+.album-introduction {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.album-introduction p {
+    max-width: 850px;
+    margin: 15px auto;
+    color: var(--muted);
+}
+
+/* Statistik nebeneinander */
+
+.album-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.album-statistics .stat-card {
+    padding: 25px 15px;
+    min-width: 0;
+}
+
+#memory-count,
+#photo-count,
+#player-count {
+    color: var(--gold-light);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 2rem;
+}
+
+/* Filter über gesamte Breite */
+
+.album-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.filter-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+}
+
+/* Smartphone und Tablet */
+
+@media (max-width: 768px) {
+    .album-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .album-statistics {
+        gap: 10px;
+    }
+
+    .album-statistics .stat-card {
+        padding: 15px 8px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .album-filters {
+        grid-template-columns: 1fr;
+    }
+
+    #memory-count,
+    #photo-count,
+    #player-count {
+        font-size: 1.4rem;
+    }
+}
