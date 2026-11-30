@@ -4,141 +4,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winterhaven Memories</title>
 
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <title>Memories of Winterhaven</title>
 
-    <style>
-        body {
-            background: #081426;
-            color: #f5e6c8;
-            font-family: Georgia, serif;
-            text-align: center;
-            padding: 40px 15px;
-        }
+    <meta name="description" content="Das gemeinsame Winterfotoalbum von Warehouse 13 – Neon Christmas 2026/2027.">
 
-        .container {
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            background: #14243b;
-            border: 1px solid #c9a45c;
-            border-radius: 20px;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        .cf-turnstile {
-            display: flex;
-            justify-content: center;
-            margin: 25px 0;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        button {
-            background: #c9a45c;
-            color: #081426;
-            border: none;
-            border-radius: 8px;
-            padding: 14px 25px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
-        button:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        #result {
-            margin-top: 25px;
-            white-space: pre-wrap;
-        }
-    </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>❄️ Winterhaven Memories</h1>
-    <h2>Warehouse 13 – Neon Christmas</h2>
+    <div id="snowfall" aria-hidden="true"></div>
 
-    <p>Unsere gemeinsamen Wintererinnerungen</p>
-    <p>Technischer Sicherheitstest</p>
+    <header class="hero">
 
-    <form id="test-form">
-        <div class="cf-turnstile"
-             data-sitekey="0x4AAAAAAGZcptVTpPCoSxBg"
-             data-theme="dark">
+        <div class="hero-decoration">❄</div>
+
+        <p class="event-label">
+            WAREHOUSE 13 · NEON CHRISTMAS
+        </p>
+
+        <h1>Memories of Winterhaven</h1>
+
+        <div class="ornament">✦ ━━━━━ ❄ ━━━━━ ✦</div>
+
+        <p class="hero-subtitle">
+            Manche Momente vergehen.
+            Doch Erinnerungen bleiben für immer.
+        </p>
+
+        <p class="event-date">
+            29. November 2026 – 28. Februar 2027
+        </p>
+
+        <button id="open-memory-form" class="gold-button" type="button" disabled>
+            ＋ Erinnerung hinzufügen
+        </button>
+
+    </header>
+
+    <main class="album-container">
+
+        <section class="album-introduction">
+
+            <h2>Unser gemeinsames Winteralbum</h2>
+
+            <p>
+                Ein Ort für besondere Begegnungen, kleine Wunder,
+                gemeinsame Abenteuer und all jene Augenblicke,
+                die Winterhaven unvergesslich machen.
+            </p>
+
+        </section>
+
+        <section class="album-statistics">
+
+            <div class="stat-card">
+                <span class="stat-icon">📖</span>
+                <strong id="memory-count">–</strong>
+                <span>Erinnerungen</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📸</span>
+                <strong id="photo-count">–</strong>
+                <span>Fotografien</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✨</span>
+                <strong id="player-count">–</strong>
+                <span>Mitwirkende</span>
+            </div>
+
+        </section>
+
+        <section class="album-filters">
+
+            <div class="filter-field">
+                <label for="search">🔍 Erinnerung suchen</label>
+                <input id="search" type="search"
+                    placeholder="Titel, Charakter oder Stichwort">
+            </div>
+
+            <div class="filter-field">
+                <label for="player-filter">Spieler</label>
+                <select id="player-filter">
+                    <option value="">Alle Spieler</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="location-filter">Schauplatz</label>
+                <select id="location-filter">
+                    <option value="">Alle Schauplätze</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="sort-filter">Sortierung</label>
+                <select id="sort-filter">
+                    <option value="oldest">Älteste zuerst</option>
+                    <option value="newest">Neueste zuerst</option>
+                </select>
+            </div>
+
+        </section>
+
+        <section id="memory-gallery" class="memory-gallery"
+            aria-live="polite">
+
+            <div class="loading-message">
+                ❄ Unsere Wintererinnerungen werden geladen ...
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="memory-dialog" class="memory-dialog">
+
+        <div class="dialog-header">
+
+            <h2>📸 Meine Wintererinnerung</h2>
+
+            <button id="close-memory-form"
+                class="close-button" type="button"
+                aria-label="Schließen">×</button>
+
         </div>
 
-        <button id="test-button" type="submit">
-            Sicherheitsprüfung testen
-        </button>
-    </form>
+        <form id="memory-form">
 
-    <div id="result" role="status"></div>
-</div>
+            <label for="player-name">Spieler *</label>
+            <input id="player-name" name="player_name"
+                type="text" maxlength="100" required>
 
-<script>
-    const SUPABASE_URL =
-        "https://mjdciujenwfgpcezjaqm.supabase.co";
+            <label for="memory-title">Titel der Erinnerung *</label>
+            <input id="memory-title" name="title"
+                type="text" maxlength="150" required>
 
-    const SUPABASE_KEY =
-        "sb_publishable_CGalry-lU04JbVTg0B7lYA_XbyBUvM_";
+            <label for="memory-date">Datum (IC) *</label>
+            <input id="memory-date" name="memory_date"
+                type="date" required>
 
-    document.getElementById("test-form")
-        .addEventListener("submit", async (event) => {
+            <label for="memory-location">Schauplatz</label>
+            <input id="memory-location" name="location"
+                type="text" maxlength="200"
+                placeholder="z. B. Weihnachtsmarkt">
 
-        event.preventDefault();
+            <label for="memory-characters">
+                Beteiligte Charaktere
+            </label>
 
-        const result = document.getElementById("result");
-        const button = document.getElementById("test-button");
+            <input id="memory-characters" name="characters"
+                type="text" maxlength="500">
 
-        const token = window.turnstile?.getResponse();
+            <label for="memory-description">
+                Was ist passiert? *
+            </label>
 
-        if (!token) {
-            result.textContent =
-                "Bitte warte auf die Sicherheitsprüfung.";
-            return;
-        }
+            <textarea id="memory-description"
+                name="description" rows="5"
+                maxlength="5000" required></textarea>
 
-        button.disabled = true;
-        result.textContent = "Prüfung läuft ...";
+            <label for="special-moment">
+                Warum ist dieser Moment besonders?
+            </label>
 
-        try {
-            const response = await fetch(
-                SUPABASE_URL + "/functions/v1/upload-memory",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "apikey": SUPABASE_KEY
-                    },
-                    body: JSON.stringify({
-                        turnstileToken: token
-                    })
-                }
-            );
+            <textarea id="special-moment"
+                name="special_moment" rows="4"
+                maxlength="3000"></textarea>
 
-            const data = await response.json();
+            <label for="memory-quote">
+                Passendes Zitat (optional)
+            </label>
 
-            if (response.ok && data.success) {
-                result.style.color = "#8de5a1";
-                result.textContent =
-                    "✓ Sicherheitsprüfung erfolgreich!";
-            } else {
-                result.style.color = "#ff9999";
-                result.textContent =
-                    data.error || "Sicherheitsprüfung fehlgeschlagen.";
-            }
+            <textarea id="memory-quote" name="quote"
+                rows="2" maxlength="1000"></textarea>
 
-        } catch (error) {
-            result.style.color = "#ff9999";
-            result.textContent = "Verbindungsfehler.";
-        } finally {
-            button.disabled = false;
-            window.turnstile?.reset();
-        }
-    });
-</script>
+            <div class="upload-area">
+
+                <h3>📷 Fotografien hinzufügen</h3>
+
+                <p>
+                    Lade bis zu fünf Bilder zu deiner Erinnerung hoch.
+                </p>
+
+                <label for="memory-images">Bilder auswählen *</label>
+
+                <input id="memory-images" name="images"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple required>
+
+                <small>
+                    JPG, PNG, WEBP oder GIF · maximal 5 MB pro Bild
+                </small>
+
+                <div id="image-preview"></div>
+
+            </div>
+
+            <p class="privacy-notice">
+                Deine Erinnerung und die hochgeladenen Bilder
+                sind öffentlich sichtbar. Bitte veröffentliche
+                keine privaten oder vertraulichen Informationen.
+            </p>
+
+            <div id="turnstile-container"></div>
+
+            <div id="form-message" role="status"></div>
+
+            <button id="submit-memory" type="submit"
+                class="gold-button" disabled>
+                ✨ Erinnerung verewigen
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox">
+
+        <button id="close-lightbox" class="close-button"
+            type="button" aria-label="Schließen">×</button>
+
+        <img id="lightbox-image" alt="Wintererinnerung">
+
+        <p id="lightbox-caption"></p>
+
+    </dialog>
+
+    <footer>
+
+        <div class="ornament">✦ ━━━━━ ❄ ━━━━━ ✦</div>
+
+        <h3>Memories of Winterhaven</h3>
+
+        <p>Warehouse 13 – Neon Christmas 2026/2027</p>
+
+        <p class="footer-quote">
+            Jeder Moment erzählt eine Geschichte.
+        </p>
+
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
