@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winterhaven Memories</title>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <style>
+        body {
+            background: #081426;
+            color: #f5e6c8;
+            font-family: Georgia, serif;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: #14243b;
+            border: 1px solid #c9a45c;
+            border-radius: 20px;
+        }
+
+        .cf-turnstile {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        button {
+            background: #c9a45c;
+            color: #081426;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        #result {
+            margin-top: 25px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❄️ Winterhaven Memories</h1>
+    <h2>Warehouse 13 – Neon Christmas</h2>
+
+    <p>Unsere gemeinsamen Wintererinnerungen</p>
+    <p>Technischer Sicherheitstest</p>
+
+    <form id="test-form">
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAAGZcptVTpPCoSxBg"
+             data-theme="dark">
+        </div>
+
+        <button id="test-button" type="submit">
+            Sicherheitsprüfung testen
+        </button>
+    </form>
+
+    <div id="result" role="status"></div>
+</div>
+
+<script>
+    const SUPABASE_URL =
+        "https://mjdciujenwfgpcezjaqm.supabase.co";
+
+    const SUPABASE_KEY =
+        "sb_publishable_CGalry-lU04JbVTg0B7lYA_XbyBUvM_";
+
+    document.getElementById("test-form")
+        .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const result = document.getElementById("result");
+        const button = document.getElementById("test-button");
+
+        const token = window.turnstile?.getResponse();
+
+        if (!token) {
+            result.textContent =
+                "Bitte warte auf die Sicherheitsprüfung.";
+            return;
+        }
+
+        button.disabled = true;
+        result.textContent = "Prüfung läuft ...";
+
+        try {
+            const response = await fetch(
+                SUPABASE_URL + "/functions/v1/upload-memory",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_KEY
+                    },
+                    body: JSON.stringify({
+                        turnstileToken: token
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                result.style.color = "#8de5a1";
+                result.textContent =
+                    "✓ Sicherheitsprüfung erfolgreich!";
+            } else {
+                result.style.color = "#ff9999";
+                result.textContent =
+                    data.error || "Sicherheitsprüfung fehlgeschlagen.";
+            }
+
+        } catch (error) {
+            result.style.color = "#ff9999";
+            result.textContent = "Verbindungsfehler.";
+        } finally {
+            button.disabled = false;
+            window.turnstile?.reset();
+        }
+    });
+</script>
+
+</body>
+</html>
