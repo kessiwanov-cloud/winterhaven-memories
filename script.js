@@ -1,4 +1,3 @@
-
 "use strict";
 
 // ==========================================
@@ -301,6 +300,24 @@ function renderMemories() {
 
                 </div>
 
+                <div class="memory-main">
+                <div class="memory-content">
+
+                    ${memory.location ? `
+                        <p>📍 <strong>Schauplatz:</strong>
+                        ${escapeHtml(memory.location)}</p>
+                    ` : ""}
+
+                    ${memory.characters ? `
+                        <p>👥 <strong>Charaktere:</strong>
+                        ${escapeHtml(memory.characters)}</p>
+                    ` : ""}
+
+                    <h4>❄ Was ist passiert?</h4>
+
+                    <p class="memory-description">${escapeHtml(memory.description.trim()).replace(/\n/g, "<br>")}</p>
+
+                </div>
                 <div class="memory-photos">
                     ${images.map(image => `
                         <button
@@ -318,38 +335,18 @@ function renderMemories() {
                     `).join("")}
                 </div>
 
-                <div class="memory-content">
-
-                    ${memory.location ? `
-                        <p>📍 <strong>Schauplatz:</strong>
-                        ${escapeHtml(memory.location)}</p>
-                    ` : ""}
-
-                    ${memory.characters ? `
-                        <p>👥 <strong>Charaktere:</strong>
-                        ${escapeHtml(memory.characters)}</p>
-                    ` : ""}
-
-                    <h4>❄ Was ist passiert?</h4>
-
-                    <p class="memory-description">
-                        ${escapeHtml(memory.description)
-                            .replace(/\n/g, "<br>")}
-                    </p>
-
-                    ${memory.special_moment ? `
-                        <h4>❤️ Warum ist dieser Moment besonders?</h4>
-                        <p>${escapeHtml(memory.special_moment)
-                            .replace(/\n/g, "<br>")}</p>
-                    ` : ""}
-
-                    ${memory.quote ? `
-                        <blockquote>
-                            „${escapeHtml(memory.quote)}“
-                        </blockquote>
-                    ` : ""}
-
                 </div>
+
+                ${memory.special_moment ? `
+                    <section class="memory-special">
+                        <h4>❤️ Warum ist dieser Moment besonders?</h4>
+                        <p>${escapeHtml(memory.special_moment.trim()).replace(/\n/g, "<br>")}</p>
+                    </section>
+                ` : ""}
+
+                ${memory.quote ? `
+                    <blockquote class="memory-quote">${escapeHtml(memory.quote.trim())}</blockquote>
+                ` : ""}
 
             </article>
         `;
