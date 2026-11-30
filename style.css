@@ -942,3 +942,188 @@ footer h3 {
     }
 
 }
+
+/* ========================================
+   ADMINISTRATION
+======================================== */
+
+.admin-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 175, 105, 0.15);
+}
+
+.admin-link {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 105, 0.25);
+    border-radius: 6px;
+    color: #9caec2;
+    padding: 9px 18px;
+    font-family: "Lora", serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.admin-link:hover {
+    color: #f3d99b;
+    border-color: #d4af69;
+    background: rgba(212, 175, 105, 0.08);
+}
+
+.admin-link[hidden] {
+    display: none !important;
+}
+
+/* ADMIN-LOGIN */
+
+#admin-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: 90vh;
+    box-sizing: border-box;
+    padding: 28px;
+    background: linear-gradient(
+        145deg,
+        #192b40,
+        #101c2e
+    );
+    border: 1px solid #c9a45c;
+    border-radius: 14px;
+    color: #f4ead7;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+#admin-dialog::backdrop {
+    background: rgba(4, 9, 18, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+#admin-dialog .dialog-header h2 {
+    color: #f3d99b;
+    font-family: "Cinzel", serif;
+    font-size: 22px;
+}
+
+#admin-dialog > p {
+    color: #aabbd0;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#admin-login-form label {
+    color: #e8cb8e;
+    font-size: 14px;
+}
+
+#admin-login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #0c1727;
+    border: 1px solid rgba(212, 175, 105, 0.3);
+    border-radius: 7px;
+    color: #f4ead7;
+    font-family: "Lora", serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#admin-login-form input:focus {
+    border-color: #e5c47f;
+    box-shadow: 0 0 12px rgba(212, 175, 105, 0.12);
+}
+
+#admin-login-form .gold-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#admin-login-message {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#admin-login-message:empty {
+    display: none;
+}
+
+#admin-login-message.success {
+    color: #83dca0;
+}
+
+#admin-login-message.error {
+    color: #ff8585;
+}
+
+/* ADMIN-AKTIONEN FÜR ERINNERUNGEN */
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(212, 175, 105, 0.2);
+}
+
+.admin-actions[hidden] {
+    display: none !important;
+}
+
+.admin-edit-button,
+.admin-delete-button {
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-family: "Lora", serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-edit-button {
+    background: rgba(212, 175, 105, 0.1);
+    border: 1px solid #c9a45c;
+    color: #f3d99b;
+}
+
+.admin-edit-button:hover {
+    background: rgba(212, 175, 105, 0.25);
+}
+
+.admin-delete-button {
+    background: rgba(180, 60, 60, 0.12);
+    border: 1px solid #a85b5b;
+    color: #ff9999;
+}
+
+.admin-delete-button:hover {
+    background: rgba(180, 60, 60, 0.3);
+}
+
+@media (max-width: 600px) {
+    #admin-dialog {
+        padding: 20px;
+    }
+
+    .admin-actions {
+        justify-content: center;
+    }
+
+    .admin-edit-button,
+    .admin-delete-button {
+        flex: 1;
+    }
+}
