@@ -446,3 +446,660 @@ async function deleteMemory(memoryId, button) {
     }
 
 }
+
+// ==========================================
+// FOTO-VERWALTUNG
+// ==========================================
+
+let photoBusy = false;
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const section = document.createElement("section");
+
+    section.id = "admin-photo-section";
+
+    section.innerHTML = `
+        <h3>📸 Fotografien verwalten</h3>
+
+        <p id="admin-photo-count"></p>
+
+        <div id="admin-photo-list"></div>
+
+        <div class="admin-photo-upload">
+
+            <label for="admin-new-photos">
+                Neue Fotografien hinzufügen
+            </label>
+
+            <input id="admin-new-photos"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                multiple>
+
+            <small>
+                Maximal 5 Fotografien · 5 MB pro Bild
+            </small>
+
+            <button id="admin-upload-photos"
+                type="button"
+                class="gold-button">
+
+                ＋ Fotografien hochladen
+
+            </button>
+
+        </div>
+
+        <p id="admin-photo-message" role="status"></p>
+
+        <small>
+            Fotoänderungen werden direkt gespeichert.
+        </small>
+    `;
+
+    $("edit-message").before(section);
+
+    $("admin-upload-photos").addEventListener(
+        "click", uploadAdminPhotos
+    );
+
+    const observer = new MutationObserver(() => {
+
+        if ($("edit-memory-dialog").open) {
+
+            $("admin-new-photos").value = "";
+            showPhotoMessage("");
+            renderAdminPhotos();
+
+        }
+
+    });
+
+    observer.observe($("edit-memory-dialog"), {
+        attributes: true,
+        attributeFilter: ["open"]
+    });
+
+    db.auth.onAuthStateChange(() => {
+
+        if (!isAdmin && $("edit-memory-dialog").open) {
+
+            $("edit-memory-dialog").close();
+
+        }
+
+    });
+
+});
+
+// ==========================================
+// FOTO-HILFSFUNKTIONEN
+// ==========================================
+
+function getEditedMemory() {
+
+    return memories.find(memory =>
+        memory.id === $("edit-memory-id").value
+    );
+
+}
+
+function getEditedPhotos() {
+
+    return [...(getEditedMemory()?.memory_images || [])]
+        .sort((a, b) => a.sort_order - b.sort_order);
+
+}
+
+function showPhotoMessage(message, type = "info") {
+
+    const element = $("admin-photo-message");
+
+    element.textContent = message;
+
+    element.style.color =
+        type === "error" ? "#ff9999" :
+        type === "success" ? "#a4e8b0" :
+        "#e5ca91";
+
+}
+
+function setPhotoBusy(value) {
+
+    photoBusy = value;
+
+    $("admin-photo-section")
+        .querySelectorAll("button, input")
+        .forEach(element => {
+            element.disabled = value;
+        });
+
+    $("save-edit-button").disabled = value;
+
+    if (!value) renderAdminPhotos();
+
+}
+
+async function refreshAdminPhotos() {
+
+    await loadMemories();
+
+    renderAdminPhotos();
+
+}
+
+// ==========================================
+// FOTOGRAFIEN ANZEIGEN
+// ==========================================
+
+function renderAdminPhotos() {
+
+    const list = $("admin-photo-list");
+
+    const photos = getEditedPhotos();
+
+    $("admin-photo-count").textContent =
+        `${photos.length} von 5 Fotografien · ` +
+        `${Math.max(0, 5 - photos.length)} freie Plätze`;
+
+    list.innerHTML = photos.map((photo, index) => `
+
+        <div class="admin-photo-card">
+
+            <div class="admin-photo-number">
+                Fotografie ${index + 1}
+            </div>
+
+            ${photo.url ? `
+                <img
+                    src="${escapeHtml(photo.url)}"
+                    alt="${escapeHtml(photo.caption || "Fotografie")}">
+            ` : "<p>Bildvorschau nicht verfügbar.</p>"}
+
+            <label>Bildbeschreibung</label>
+
+            <input
+                id="admin-caption-${escapeHtml(photo.id)}"
+                type="text"
+                maxlength="200"
+                value="${escapeHtml(photo.caption || "")}"
+                placeholder="Bildbeschreibung (optional)">
+
+            <button
+                type="button"
+                class="admin-edit-button"
+                data-save-caption="${escapeHtml(photo.id)}">
+
+                💾 Beschreibung speichern
+
+            </button>
+
+            <div class="admin-photo-actions">
+
+                <button
+                    type="button"
+                    class="admin-edit-button"
+                    data-move-up="${index}"
+                    ${index === 0 ? "disabled" : ""}>
+
+                    ↑ Nach oben
+
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-edit-button"
+                    data-move-down="${index}"
+                    ${index === photos.length - 1
+                        ? "disabled" : ""}>
+
+                    ↓ Nach unten
+
+                </button>
+
+                <button
+                    type="button"
+                    class="admin-delete-button"
+                    data-delete-photo="${escapeHtml(photo.id)}"
+                    ${photos.length <= 1 ? "disabled" : ""}>
+
+                    🗑️ Entfernen
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+    list.querySelectorAll("[data-save-caption]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                savePhotoCaption(button.dataset.saveCaption);
+            });
+
+        });
+
+    list.querySelectorAll("[data-delete-photo]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                deleteAdminPhoto(button.dataset.deletePhoto);
+            });
+
+        });
+
+    list.querySelectorAll("[data-move-up]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                moveAdminPhoto(
+                    Number(button.dataset.moveUp), -1
+                );
+            });
+
+        });
+
+    list.querySelectorAll("[data-move-down]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                moveAdminPhoto(
+                    Number(button.dataset.moveDown), 1
+                );
+            });
+
+        });
+
+    $("admin-new-photos").disabled =
+        photoBusy || photos.length >= 5;
+
+    $("admin-upload-photos").disabled =
+        photoBusy || photos.length >= 5;
+
+    if (photoBusy) {
+
+        list.querySelectorAll("button, input")
+            .forEach(element => {
+                element.disabled = true;
+            });
+
+    }
+
+}
+
+// ==========================================
+// BILDBESCHREIBUNG SPEICHERN
+// ==========================================
+
+async function savePhotoCaption(photoId) {
+
+    if (!isAdmin || photoBusy) return;
+
+    const memory = getEditedMemory();
+
+    if (!memory) return;
+
+    const caption =
+        $(`admin-caption-${photoId}`).value.trim();
+
+    setPhotoBusy(true);
+
+    try {
+
+        const { data, error } = await db
+            .from("memory_images")
+            .update({ caption })
+            .eq("id", photoId)
+            .eq("memory_id", memory.id)
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error("Keine Fotografie aktualisiert.");
+        }
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            "✨ Bildbeschreibung gespeichert.",
+            "success"
+        );
+
+    } catch (error) {
+
+        showPhotoMessage(error.message, "error");
+
+    } finally {
+
+        setPhotoBusy(false);
+
+    }
+
+}
+
+// ==========================================
+// FOTOGRAFIE ENTFERNEN
+// ==========================================
+
+async function deleteAdminPhoto(photoId) {
+
+    if (!isAdmin || photoBusy) return;
+
+    const memory = getEditedMemory();
+    const photos = getEditedPhotos();
+
+    if (!memory || photos.length <= 1) {
+
+        showPhotoMessage(
+            "Mindestens eine Fotografie muss erhalten bleiben.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const photo = photos.find(item => item.id === photoId);
+
+    if (!photo) return;
+
+    if (!confirm(
+        "Diese Fotografie wirklich dauerhaft entfernen?"
+    )) return;
+
+    setPhotoBusy(true);
+
+    let entryDeleted = false;
+
+    try {
+
+        const { data, error } = await db
+            .from("memory_images")
+            .delete()
+            .eq("id", photo.id)
+            .eq("memory_id", memory.id)
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error("Keine Fotografie gelöscht.");
+        }
+
+        entryDeleted = true;
+
+        const { error: storageError } = await db.storage
+            .from(BUCKET)
+            .remove([photo.storage_path]);
+
+        if (storageError) throw storageError;
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            "✨ Fotografie wurde entfernt.",
+            "success"
+        );
+
+    } catch (error) {
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            entryDeleted
+                ? "Bildeintrag gelöscht, aber die Bilddatei konnte nicht vollständig entfernt werden."
+                : error.message,
+            "error"
+        );
+
+    } finally {
+
+        setPhotoBusy(false);
+
+    }
+
+}
+
+// ==========================================
+// BILDERREIHENFOLGE ÄNDERN
+// ==========================================
+
+async function moveAdminPhoto(index, direction) {
+
+    if (!isAdmin || photoBusy) return;
+
+    const memory = getEditedMemory();
+    const photos = getEditedPhotos();
+
+    if (!memory) return;
+
+    const target = index + direction;
+
+    if (target < 0 || target >= photos.length) return;
+
+    [photos[index], photos[target]] =
+        [photos[target], photos[index]];
+
+    setPhotoBusy(true);
+
+    try {
+
+        for (let i = 0; i < photos.length; i++) {
+
+            const { error } = await db
+                .from("memory_images")
+                .update({ sort_order: i })
+                .eq("id", photos[i].id)
+                .eq("memory_id", memory.id)
+                .select("id")
+                .single();
+
+            if (error) throw error;
+
+        }
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            "✨ Bilderreihenfolge gespeichert.",
+            "success"
+        );
+
+    } catch (error) {
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            "Reihenfolge konnte nicht vollständig gespeichert werden: "
+                + error.message,
+            "error"
+        );
+
+    } finally {
+
+        setPhotoBusy(false);
+
+    }
+
+}
+
+// ==========================================
+// NEUE FOTOGRAFIEN HOCHLADEN
+// ==========================================
+
+async function uploadAdminPhotos() {
+
+    if (!isAdmin || photoBusy) return;
+
+    const memory = getEditedMemory();
+
+    if (!memory) return;
+
+    const files = Array.from(
+        $("admin-new-photos").files
+    );
+
+    if (!files.length) {
+
+        showPhotoMessage(
+            "Bitte wähle mindestens ein Bild aus.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const allowedTypes = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/gif": "gif"
+    };
+
+    for (const file of files) {
+
+        if (!allowedTypes[file.type]) {
+
+            showPhotoMessage(
+                "Nicht unterstütztes Bildformat.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (file.size > CONFIG.MAX_IMAGE_SIZE) {
+
+            showPhotoMessage(
+                "Ein Bild darf maximal 5 MB groß sein.",
+                "error"
+            );
+
+            return;
+
+        }
+
+    }
+
+    setPhotoBusy(true);
+
+    let uploaded = 0;
+
+    try {
+
+        const { data: currentPhotos, error: readError } =
+            await db
+                .from("memory_images")
+                .select("id, sort_order")
+                .eq("memory_id", memory.id);
+
+        if (readError) throw readError;
+
+        if (currentPhotos.length + files.length > 5) {
+
+            throw new Error(
+                "Maximal fünf Fotografien sind erlaubt."
+            );
+
+        }
+
+        let nextOrder = Math.max(
+            -1,
+            ...currentPhotos.map(photo =>
+                photo.sort_order ?? 0
+            )
+        ) + 1;
+
+        for (const file of files) {
+
+            showPhotoMessage(
+                `❄ Fotografie ${uploaded + 1} von ` +
+                `${files.length} wird hochgeladen ...`
+            );
+
+            const extension = allowedTypes[file.type];
+
+            const path =
+                `${memory.id}/${crypto.randomUUID()}.${extension}`;
+
+            const { error: uploadError } = await db.storage
+                .from(BUCKET)
+                .upload(path, file, {
+                    contentType: file.type,
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+
+            const { error: insertError } = await db
+                .from("memory_images")
+                .insert({
+                    memory_id: memory.id,
+                    storage_path: path,
+                    caption: "",
+                    sort_order: nextOrder
+                });
+
+            if (insertError) {
+
+                const { error: cleanupError } =
+                    await db.storage
+                        .from(BUCKET)
+                        .remove([path]);
+
+                if (cleanupError) {
+
+                    console.error(
+                        "Bildbereinigung fehlgeschlagen:",
+                        path,
+                        cleanupError
+                    );
+
+                }
+
+                throw insertError;
+
+            }
+
+            nextOrder++;
+            uploaded++;
+
+        }
+
+        $("admin-new-photos").value = "";
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            `✨ ${uploaded} Fotografie(n) hinzugefügt.`,
+            "success"
+        );
+
+    } catch (error) {
+
+        $("admin-new-photos").value = "";
+
+        await refreshAdminPhotos();
+
+        showPhotoMessage(
+            `${uploaded} Bild(er) hinzugefügt. Fehler: `
+                + error.message,
+            "error"
+        );
+
+    } finally {
+
+        setPhotoBusy(false);
+
+    }
+
+}
