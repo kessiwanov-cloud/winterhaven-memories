@@ -1186,3 +1186,113 @@ footer h3 {
     width: 100%;
     margin-top: 10px;
 }
+
+/* ========================================
+   ADMINISTRATIVE FOTO-VERWALTUNG
+======================================== */
+
+#admin-photo-section {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(212, 175, 105, 0.3);
+}
+
+#admin-photo-section h3 {
+    color: #f3d99b;
+    font-family: "Cinzel", serif;
+    margin-bottom: 12px;
+}
+
+#admin-photo-count {
+    color: #aabbd0;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#admin-photo-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    background: #0c1727;
+    border: 1px solid rgba(212, 175, 105, 0.25);
+    border-radius: 10px;
+}
+
+.admin-photo-number {
+    font-family: "Cinzel", serif;
+    color: #e8cb8e;
+    font-size: 13px;
+}
+
+.admin-photo-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #080f1c;
+    border-radius: 6px;
+}
+
+.admin-photo-card label {
+    font-size: 13px;
+    color: #e8cb8e;
+}
+
+.admin-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.admin-photo-actions button {
+    flex: 1;
+    font-size: 11px;
+}
+
+#admin-photo-section button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.admin-photo-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px dashed #c9a45c;
+    border-radius: 10px;
+    background: rgba(212, 175, 105, 0.04);
+}
+
+.admin-photo-upload small,
+#admin-photo-section > small {
+    color: #aabbd0;
+    font-size: 12px;
+}
+
+#admin-photo-message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#admin-photo-message:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #admin-photo-list {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-photo-card img {
+        height: 220px;
+    }
+}
