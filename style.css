@@ -1127,3 +1127,62 @@ footer h3 {
         flex: 1;
     }
 }
+
+/* ========================================
+   ERINNERUNGEN BEARBEITEN
+======================================== */
+
+#edit-memory-dialog {
+    width: min(750px, calc(100% - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#edit-memory-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#edit-memory-form label {
+    color: #e8cb8e;
+    font-size: 14px;
+}
+
+#edit-memory-form input,
+#edit-memory-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #0c1727;
+    border: 1px solid rgba(212, 175, 105, 0.3);
+    border-radius: 7px;
+    color: #f4ead7;
+    font-family: "Lora", serif;
+    font-size: 14px;
+}
+
+#edit-memory-form input:focus,
+#edit-memory-form textarea:focus {
+    outline: none;
+    border-color: #e5c47f;
+}
+
+#edit-memory-form textarea {
+    resize: vertical;
+}
+
+#edit-message {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#edit-message:empty {
+    display: none;
+}
+
+#save-edit-button {
+    width: 100%;
+    margin-top: 10px;
+}
