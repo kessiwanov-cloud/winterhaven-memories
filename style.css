@@ -2232,15 +2232,9 @@ main h2:not(dialog h2) {
 /* Sanfter Übergang unterhalb des Banners */
 
 .hero {
-    background-image:
-        linear-gradient(
-            rgba(255, 245, 225, 0.65),
-            rgba(255, 245, 225, 0.65)
-        ),
-        url("winterhaven-paper-texture.png");
-
-    background-size: cover;
-    background-position: center;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
 }
 
 /* Fotografien weiterhin vollständig anzeigen */
@@ -2671,23 +2665,6 @@ main h2:not(dialog h2) {
     .winter-intro .hero-subtitle {
         font-size: 16px;
     }
-/* =========================================
-   WINTER INTRO – HINTERGRUND ENTFERNEN
-   ========================================= */
-
-header:has(.winter-intro) {
-    background: transparent !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-    padding-bottom: 0 !important;
-}
-
-.winter-intro {
-    background-color: transparent !important;
-    margin: 15px auto 20px !important;
-    border: none !important;
-    box-shadow: none !important;
-}
     .winter-intro .event-date {
         font-size: 13px;
     }
