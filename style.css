@@ -2330,3 +2330,223 @@ main h2:not(dialog h2) {
     background-repeat: no-repeat;
     background-position: center;
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – FORMULARE
+   ========================================= */
+
+.memory-dialog {
+    box-sizing: border-box;
+
+    background-color: #fff7e8;
+    background-image:
+        url("winterhaven-corner-tl.png"),
+        url("winterhaven-corner-tr.png"),
+        linear-gradient(
+            rgba(255, 250, 240, 0.80),
+            rgba(255, 250, 240, 0.80)
+        ),
+        url("winterhaven-paper-texture.png");
+
+    background-position:
+        left 8px top 8px,
+        right 8px top 8px,
+        center,
+        center;
+
+    background-size:
+        65px auto,
+        65px auto,
+        100% 100%,
+        cover;
+
+    background-repeat: no-repeat;
+
+    border: 2px solid #b89559;
+    border-radius: 8px;
+
+    padding: 35px 30px;
+
+    box-shadow:
+        0 15px 50px #00000050,
+        inset 0 0 25px #b8955915;
+
+    max-height: 90dvh;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #526e94 #efe0c7;
+}
+
+/* Hintergrund hinter dem Formular */
+
+.memory-dialog::backdrop {
+    background: rgba(15, 25, 40, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+/* Handschriftliche Überschriften */
+
+.memory-dialog h2 {
+    font-family: "Caveat", "Segoe Script", cursive;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 600;
+
+    color: #23446b;
+
+    text-align: center;
+    text-transform: none;
+    font-variant: normal;
+
+    background: none;
+    filter: none;
+
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+
+    margin: 0 0 15px;
+    padding: 0 25px 20px;
+}
+
+/* Beschriftungen */
+
+.memory-dialog label {
+    color: #30496c;
+    font-weight: 500;
+}
+
+/* Eingabefelder */
+
+.memory-dialog input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.memory-dialog textarea,
+.memory-dialog select {
+    box-sizing: border-box;
+
+    background-color: #fffaf1;
+    color: #30496c;
+
+    border: 1px solid #c5a77c;
+    border-radius: 5px;
+
+    padding: 12px;
+    font-size: 1rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Aktives Eingabefeld */
+
+.memory-dialog input:focus,
+.memory-dialog textarea:focus,
+.memory-dialog select:focus {
+    outline: 2px solid #829ab7;
+    outline-offset: 1px;
+
+    border-color: #526e94;
+    box-shadow: 0 0 0 3px #526e9415;
+}
+
+.memory-dialog textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Datei-Upload */
+
+.memory-dialog input[type="file"] {
+    max-width: 100%;
+    border: 1px dashed #829ab7;
+    background: #e7eef6;
+    padding: 15px;
+}
+
+/* Speicherbuttons */
+
+.memory-dialog button[type="submit"],
+#save-edit-button {
+    background: linear-gradient(
+        135deg,
+        #526e94,
+        #30496c
+    );
+
+    color: #fffaf1;
+
+    border: 1px solid #b89559;
+    border-radius: 7px;
+
+    outline: 1px dashed #ffffff80;
+    outline-offset: -5px;
+
+    padding: 14px 25px;
+
+    box-shadow: 0 4px 10px #30496c30;
+}
+
+.memory-dialog button[type="submit"]:disabled,
+#save-edit-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Admin-Fotoverwaltung */
+
+#admin-photo-section {
+    background: #e7eef6;
+    border: 1px solid #9aafc8;
+    border-radius: 5px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+/* Scrollleiste */
+
+.memory-dialog::-webkit-scrollbar {
+    width: 9px;
+}
+
+.memory-dialog::-webkit-scrollbar-track {
+    background: #efe0c7;
+}
+
+.memory-dialog::-webkit-scrollbar-thumb {
+    background: #526e94;
+    border-radius: 10px;
+}
+
+/* =========================================
+   SMARTPHONE-ANPASSUNG
+   ========================================= */
+
+@media (max-width: 768px) {
+    .memory-dialog {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+        max-height: 92dvh;
+
+        padding: 30px 18px;
+
+        background-size:
+            40px auto,
+            40px auto,
+            100% 100%,
+            cover;
+    }
+
+    .memory-dialog h2 {
+        font-size: 1.9rem;
+    }
+
+    .memory-dialog input,
+    .memory-dialog textarea,
+    .memory-dialog select {
+        font-size: 16px;
+    }
+
+    #admin-photo-section {
+        padding: 12px;
+    }
+}
