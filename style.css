@@ -2592,3 +2592,29 @@ main h2:not(dialog h2) {
         font-size: 13px;
     }
 }
+/* =========================================
+   WINTER INTRO – ZENTRIERUNG
+   ========================================= */
+
+.winter-intro {
+    text-align: center;
+}
+
+.winter-intro .hero-subtitle {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 18px;
+    padding: 0;
+    text-align: center;
+}
+
+.winter-intro .event-date {
+    text-align: center;
+    margin: 0 auto 24px;
+}
+
+.winter-intro #open-memory-form {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
