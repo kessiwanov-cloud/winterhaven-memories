@@ -1815,3 +1815,268 @@ main h2:not(dialog h2) {
         margin: 0 auto 10px;
     }
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – ERINNERUNGSSEITEN
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap");
+
+.memory-card {
+    position: relative;
+
+    background-color: #fff3df;
+    background-image:
+        url("winterhaven-corner-tl.png"),
+        url("winterhaven-corner-tr.png"),
+        url("winterhaven-corner-bl.png"),
+        url("winterhaven-corner-br.png"),
+        url("winterhaven-paper-texture.png");
+
+    background-position:
+        left 12px top 12px,
+        right 12px top 12px,
+        left 12px bottom 12px,
+        right 12px bottom 12px,
+        center;
+
+    background-size:
+        75px auto,
+        75px auto,
+        75px auto,
+        75px auto,
+        500px auto;
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat;
+
+    border: 1px solid #b89559;
+    border-radius: 6px;
+    padding: 45px;
+    margin-bottom: 45px;
+
+    box-shadow:
+        0 8px 20px rgba(80, 55, 25, 0.18),
+        inset 0 0 25px rgba(180, 130, 65, 0.12);
+
+    overflow-wrap: anywhere;
+}
+
+/* Erinnerungstitel */
+
+.memory-header h3 {
+    font-family: "Caveat", "Segoe Script", cursive;
+    font-variant: normal;
+    text-transform: none;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: #30496c;
+    line-height: 1.2;
+}
+
+/* Goldene Trennlinie */
+
+.memory-header {
+    position: relative;
+    border-bottom: none;
+    padding-bottom: 40px;
+}
+
+.memory-header::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    height: 30px;
+
+    background: url("winterhaven-divider.png")
+        center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+/* Flexibles Layout */
+
+.memory-main > * {
+    min-width: 0;
+}
+
+/* =========================================
+   POLAROID-FOTOGRAFIEN
+   ========================================= */
+
+.memory-photos {
+    min-width: 0;
+    padding: 15px 5px;
+    gap: 30px;
+}
+
+.memory-photo {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 10px 10px 25px;
+
+    background: #fffdf7;
+    border: 1px solid #d5c7b2;
+    border-radius: 2px;
+
+    box-shadow: 3px 6px 12px #594c4035;
+
+    transform: rotate(-1deg);
+    overflow: visible;
+}
+
+/* Originalformat der Bilder erhalten */
+
+.memory-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+/* Unterschiedliche Neigungen */
+
+.memory-photo:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+/* Dekorative Klebestreifen */
+
+.memory-photo::before {
+    content: "";
+    position: absolute;
+
+    top: -13px;
+    left: 50%;
+
+    width: 85px;
+    height: 30px;
+
+    transform: translateX(-50%) rotate(-4deg);
+
+    background: url("winterhaven-tape-blue.png")
+        center / contain no-repeat;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.memory-photo:nth-child(3n+2)::before {
+    background-image: url("winterhaven-tape-gold.png");
+    transform: translateX(-50%) rotate(4deg);
+}
+
+.memory-photo:nth-child(3n+3)::before {
+    background-image: url("winterhaven-tape-heart.png");
+}
+
+/* Handschriftliche Bildunterschriften */
+
+.memory-photo figcaption,
+.memory-photo .photo-caption {
+    font-family: "Caveat", "Segoe Script", cursive;
+    font-size: 1.3rem;
+    color: #30496c;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* =========================================
+   BESONDERE MOMENTE UND ZITATE
+   ========================================= */
+
+.memory-special {
+    background: linear-gradient(
+        135deg,
+        #e7eef6,
+        #d5e1ef
+    );
+
+    border: 1px solid #a6b8cf;
+    border-left: 4px solid #3b5578;
+    border-radius: 4px;
+    padding: 22px;
+}
+
+.memory-quote {
+    background-color: #f5e5c9;
+    background-image: url("winterhaven-paper-texture.png");
+    background-size: 400px auto;
+
+    border: 1px solid #c6a15b;
+    border-radius: 3px;
+
+    color: #30496c;
+    font-family: "Caveat", "Segoe Script", cursive;
+    font-size: 1.5rem;
+
+    padding: 25px 30px;
+    box-shadow: 2px 4px 8px #594c4015;
+}
+
+/* =========================================
+   SMARTPHONE-ANPASSUNG
+   ========================================= */
+
+@media (max-width: 768px) {
+    .memory-card {
+        padding: 30px 22px;
+        background-size:
+            45px auto,
+            45px auto,
+            45px auto,
+            45px auto,
+            500px auto;
+    }
+
+    .memory-header h3 {
+        font-size: 2.2rem;
+    }
+
+    .memory-photo,
+    .memory-photo:nth-child(even) {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .memory-card {
+        padding: 30px 15px;
+        background-size:
+            30px auto,
+            30px auto,
+            30px auto,
+            30px auto,
+            400px auto;
+    }
+
+    .memory-header h3 {
+        font-size: 1.9rem;
+    }
+
+    .memory-quote {
+        padding: 20px 15px;
+        font-size: 1.3rem;
+    }
+
+    .memory-special {
+        padding: 15px;
+    }
+}
