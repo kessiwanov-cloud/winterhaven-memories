@@ -2671,7 +2671,23 @@ main h2:not(dialog h2) {
     .winter-intro .hero-subtitle {
         font-size: 16px;
     }
+/* =========================================
+   WINTER INTRO – HINTERGRUND ENTFERNEN
+   ========================================= */
 
+header:has(.winter-intro) {
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding-bottom: 0 !important;
+}
+
+.winter-intro {
+    background-color: transparent !important;
+    margin: 15px auto 20px !important;
+    border: none !important;
+    box-shadow: none !important;
+}
     .winter-intro .event-date {
         font-size: 13px;
     }
