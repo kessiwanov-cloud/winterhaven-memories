@@ -2669,3 +2669,18 @@ main h2:not(dialog h2) {
         font-size: 13px;
     }
 }
+/* WINTER INTRO – GETRENNTER KOPFBEREICH */
+
+.hero {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.winter-intro {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 15px auto 20px;
+}
