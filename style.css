@@ -2618,3 +2618,61 @@ main h2:not(dialog h2) {
     width: fit-content;
     margin: 0 auto;
 }
+/* =========================================
+   WINTER INTRO – DESIGN FEINSCHLIFF
+   ========================================= */
+
+.winter-intro {
+    width: calc(100% - 40px);
+    max-width: 1100px;
+
+    margin: 20px auto 30px;
+    padding: 45px 40px 55px;
+
+    box-sizing: border-box;
+    background-color: transparent !important;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    text-align: center;
+    border: none;
+    box-shadow: none;
+}
+
+.winter-intro .hero-subtitle {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto 18px;
+    text-align: center;
+    font-size: 19px;
+    color: #284b70;
+}
+
+.winter-intro .event-date {
+    margin: 0 auto 20px;
+    text-align: center;
+    color: #284b70;
+}
+
+.winter-intro .gold-button {
+    margin: 0 auto;
+}
+
+/* Smartphone-Anpassung */
+
+@media (max-width: 600px) {
+    .winter-intro {
+        width: calc(100% - 20px);
+        padding: 35px 25px 40px;
+        margin: 10px auto 20px;
+    }
+
+    .winter-intro .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .winter-intro .event-date {
+        font-size: 13px;
+    }
+}
