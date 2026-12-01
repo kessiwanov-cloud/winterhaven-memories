@@ -1770,3 +1770,48 @@ body {
         font-size: 1.4rem;
     }
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – ALBUMÜBERSCHRIFT
+   ========================================= */
+
+main h2:not(dialog h2) {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    max-width: 760px;
+    aspect-ratio: 3 / 1;
+
+    margin: 0 auto 20px;
+    padding: 0;
+
+    background-image: url("winterhaven-album-title.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: transparent;
+    text-shadow: none;
+    border: none;
+
+    filter: drop-shadow(
+        0 5px 6px rgba(80, 55, 25, 0.18)
+    );
+}
+
+/* Smartphone-Anpassung */
+
+@media (max-width: 768px) {
+    main h2:not(dialog h2) {
+        max-width: 95%;
+        margin: 0 auto 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    main h2:not(dialog h2) {
+        max-width: 100%;
+        margin: 0 auto 10px;
+    }
+}
