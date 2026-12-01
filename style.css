@@ -1573,3 +1573,96 @@ footer {
         transform: none;
     }
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – BANNER
+   ========================================= */
+
+.hero {
+    position: relative;
+    padding: 0 0 35px;
+    background: #f5ebdd;
+    border-bottom: 3px double #c6a15b;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    background-image: url("winterhaven-banner.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Doppelte Überschriften ausblenden */
+
+.hero h1,
+.hero .event-label,
+.hero .hero-decoration,
+.hero .ornament {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Untertitel */
+
+.hero-subtitle {
+    max-width: 850px;
+    padding: 0 20px;
+    margin: 15px auto;
+    font-size: 1.1rem;
+    color: #3b5578;
+}
+
+.event-date {
+    color: #3b5578;
+    margin: 15px 0 25px;
+}
+
+/* Button mit dekorativer Naht */
+
+#open-memory-form {
+    background: linear-gradient(
+        135deg,
+        #526e94,
+        #30496c
+    );
+    color: #fffaf1;
+    border: 1px solid #c6a15b;
+    border-radius: 9px;
+    outline: 1px dashed #ffffff80;
+    outline-offset: -5px;
+    padding: 15px 28px;
+    box-shadow: 0 5px 12px #30496c35;
+}
+
+/* Smartphone-Anpassung */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 0 0 25px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin: 12px auto;
+    }
+
+    .event-date {
+        font-size: 0.8rem;
+    }
+
+    #open-memory-form {
+        padding: 12px 22px;
+        font-size: 0.85rem;
+    }
+}
