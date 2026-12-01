@@ -2550,3 +2550,45 @@ main h2:not(dialog h2) {
         padding: 12px;
     }
 }
+/* =========================================
+   WINTER INTRO
+   ========================================= */
+
+.winter-intro {
+    width: 100%;
+    box-sizing: border-box;
+    background: url("winter-intro.png") center center / 100% 100% no-repeat;
+    padding: 45px 30px 50px;
+    text-align: center;
+}
+
+.winter-intro .hero-subtitle {
+    font-size: 19px;
+    color: #284b70;
+    margin: 0 0 18px;
+}
+
+.winter-intro .event-date {
+    color: #284b70;
+    margin: 0 0 24px;
+}
+
+.winter-intro .gold-button {
+    margin: 0;
+}
+
+/* Mobile Darstellung */
+
+@media (max-width: 600px) {
+    .winter-intro {
+        padding: 35px 25px 40px;
+    }
+
+    .winter-intro .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .winter-intro .event-date {
+        font-size: 13px;
+    }
+}
