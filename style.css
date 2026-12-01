@@ -2592,3 +2592,26 @@ main h2:not(dialog h2) {
         font-size: 13px;
     }
 }
+/* =========================================
+   WINTER SCRAPBOOK – BANNER KORREKTUR
+   ========================================= */
+
+.hero-subtitle {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 18px;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.event-date {
+    width: 100%;
+    margin: 0 auto 22px;
+    text-align: center;
+}
+
+#open-memory-form {
+    display: block;
+    margin: 0 auto;
+}
