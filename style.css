@@ -2080,3 +2080,246 @@ main h2:not(dialog h2) {
         padding: 15px;
     }
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – FEINSCHLIFF
+   ========================================= */
+
+/* Helleres Papier ohne sichtbare Übergänge */
+
+.memory-card {
+    background-color: #fff7e8;
+
+    background-image:
+        url("winterhaven-corner-tl.png"),
+        url("winterhaven-corner-tr.png"),
+        url("winterhaven-corner-bl.png"),
+        url("winterhaven-corner-br.png"),
+        linear-gradient(
+            rgba(255, 250, 240, 0.72),
+            rgba(255, 250, 240, 0.72)
+        ),
+        url("winterhaven-paper-texture.png");
+
+    background-position:
+        left 10px top 10px,
+        right 10px top 10px,
+        left 10px bottom 10px,
+        right 10px bottom 10px,
+        center,
+        center;
+
+    background-size:
+        95px auto,
+        95px auto,
+        95px auto,
+        95px auto,
+        100% 100%,
+        cover;
+
+    background-repeat: no-repeat;
+
+    border: 2px solid #c6a15b;
+    border-radius: 5px;
+
+    padding: 55px 45px;
+
+    box-shadow:
+        0 10px 25px rgba(80, 55, 25, 0.22),
+        inset 0 0 35px rgba(180, 130, 65, 0.10);
+}
+
+/* Handschriftliche Titel */
+
+.memory-header h3 {
+    color: #23446b;
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+/* Goldene Trennlinie */
+
+.memory-header::after {
+    width: 75%;
+    height: 40px;
+}
+
+/* Besondere Momente als blauer Papierzettel */
+
+.memory-special {
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        #eaf0f6,
+        #d5e1ed
+    );
+
+    border: 1px solid #9aafc8;
+    border-left: 1px solid #9aafc8;
+    border-radius: 3px;
+
+    outline: 1px dashed #829ab7;
+    outline-offset: -7px;
+
+    padding: 28px;
+
+    box-shadow: 2px 4px 8px #30496c20;
+}
+
+.memory-special h4 {
+    color: #30496c;
+}
+
+/* Zitate als nostalgische Notizzettel */
+
+.memory-quote {
+    position: relative;
+
+    background-image: linear-gradient(
+        135deg,
+        #fff1d5,
+        #eed9b2
+    );
+
+    border: 1px solid #c6a15b;
+    border-radius: 3px;
+
+    padding: 30px 65px 30px 30px;
+
+    font-family: "Caveat", "Segoe Script", cursive;
+    font-size: 1.65rem;
+    color: #30496c;
+
+    box-shadow: 2px 5px 10px #594c4025;
+}
+
+/* Dekoratives Wachssiegel */
+
+.memory-quote::after {
+    content: "❄";
+
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #6585ad,
+        #29466c 70%
+    );
+
+    border: 2px solid #b89559;
+    border-radius: 50%;
+
+    color: #f0d7a0;
+    font-size: 24px;
+
+    box-shadow:
+        2px 3px 5px #00000030,
+        inset 0 0 0 3px #ffffff15;
+
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+/* Sanfter Übergang unterhalb des Banners */
+
+.hero {
+    background-image:
+        linear-gradient(
+            rgba(255, 245, 225, 0.65),
+            rgba(255, 245, 225, 0.65)
+        ),
+        url("winterhaven-paper-texture.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Fotografien weiterhin vollständig anzeigen */
+
+.memory-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* =========================================
+   SMARTPHONE-ANPASSUNG
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .memory-card {
+        padding: 40px 22px;
+
+        background-size:
+            55px auto,
+            55px auto,
+            55px auto,
+            55px auto,
+            100% 100%,
+            cover;
+    }
+
+    .memory-main {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .memory-main > * {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .memory-special {
+        padding: 22px;
+    }
+
+    .memory-quote {
+        font-size: 1.4rem;
+        padding: 25px 55px 25px 20px;
+    }
+
+    .memory-quote::after {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .memory-card {
+        padding: 35px 15px;
+
+        background-size:
+            35px auto,
+            35px auto,
+            35px auto,
+            35px auto,
+            100% 100%,
+            cover;
+    }
+
+    .memory-header h3 {
+        font-size: 2rem;
+    }
+
+    .memory-special {
+        padding: 18px;
+    }
+
+    .memory-photo {
+        transform: none;
+    }
+}
