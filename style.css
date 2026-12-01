@@ -2323,3 +2323,10 @@ main h2:not(dialog h2) {
         transform: none;
     }
 }
+/* Zitat-Hintergrund korrigieren */
+
+.memory-quote {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
