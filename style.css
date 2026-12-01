@@ -1,98 +1,129 @@
 
+/* Speicherbuttons */
 
+.memory-dialog button[type="submit"],
+#save-edit-button {
+    background: linear-gradient(
+        135deg,
+        #526e94,
+        #30496c
+    );
 
-/* =========================================
-   WAREHOUSE 13 – NEON CHRISTMAS
-   MEMORIES OF WINTERHAVEN
-   ========================================= */
+    color: #fffaf1;
 
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap");
+    border: 1px solid #b89559;
+    border-radius: 7px;
 
-:root {
-    --background: #080f1e;
-    --surface: #132238;
-    --surface-light: #1b3048;
-    --gold: #c9a66b;
-    --gold-light: #f3dca8;
-    --cream: #f5ead7;
-    --muted: #aebdce;
-    --border: rgba(201, 166, 107, 0.35);
-    --success: #83dba4;
-    --error: #ef9292;
-    --shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    outline: 1px dashed #ffffff80;
+    outline-offset: -5px;
+
+    padding: 14px 25px;
+
+    box-shadow: 0 4px 10px #30496c30;
 }
 
-* {
+.memory-dialog button[type="submit"]:disabled,
+#save-edit-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Admin-Fotoverwaltung */
+
+#admin-photo-section {
+    background: #e7eef6;
+    border: 1px solid #9aafc8;
+    border-radius: 5px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+/* Scrollleiste */
+
+.memory-dialog::-webkit-scrollbar {
+    width: 9px;
+}
+
+.memory-dialog::-webkit-scrollbar-track {
+    background: #efe0c7;
+}
+
+.memory-dialog::-webkit-scrollbar-thumb {
+    background: #526e94;
+    border-radius: 10px;
+}
+
+/* =========================================
+   SMARTPHONE-ANPASSUNG
+   ========================================= */
+
+@media (max-width: 768px) {
+    .memory-dialog {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+        max-height: 92dvh;
+
+        padding: 30px 18px;
+
+        background-size:
+            40px auto,
+            40px auto,
+            100% 100%,
+            cover;
+    }
+
+    .memory-dialog h2 {
+        font-size: 1.9rem;
+    }
+
+    .memory-dialog input,
+    .memory-dialog textarea,
+    .memory-dialog select {
+        font-size: 16px;
+    }
+
+    #admin-photo-section {
+        padding: 12px;
+    }
+}
+/* =========================================
+   WINTER INTRO
+   ========================================= */
+
+.winter-intro {
+    width: 100%;
     box-sizing: border-box;
+    background: transparent;
+    padding: 45px 30px 50px;
+    text-align: center;
 }
 
-html {
-    scroll-behavior: smooth;
-    color-scheme: dark;
+.winter-intro .hero-subtitle {
+    font-size: 19px;
+    color: #284b70;
+    margin: 0 auto 18px;
 }
 
-body {
+.winter-intro .event-date {
+    color: #284b70;
+    margin: 0 0 24px;
+}
+
+.winter-intro .gold-button {
     margin: 0;
-    min-height: 100vh;
-    color: var(--cream);
-    font-family: 'Lora', Georgia, serif;
-    line-height: 1.7;
-    background:
-        radial-gradient(ellipse at 15% 0%, #203c50 0%, transparent 45%),
-        radial-gradient(ellipse at 90% 15%, #25304e 0%, transparent 40%),
-        linear-gradient(180deg, #0a1425, #080f1e);
-    background-attachment: fixed;
 }
 
-/* =========================================
-   SCHNEEFALL
-   ========================================= */
+/* Mobile Darstellung */
 
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    inset: -200px 0 0;
-    pointer-events: none;
-    z-index: 1000;
-    background-image:
-        radial-gradient(2px 2px at 25px 30px, white 50%, transparent),
-        radial-gradient(1px 1px at 80px 110px, white 50%, transparent),
-        radial-gradient(1.5px 1.5px at 150px 65px, white 50%, transparent);
-    background-size: 200px 200px;
-    opacity: 0.2;
-    animation: snowfall 24s linear infinite;
-}
-
-body::after {
-    background-size: 300px 200px;
-    opacity: 0.12;
-    animation-duration: 38s;
-}
-
-@keyframes snowfall {
-    from {
-        transform: translateY(0);
+@media (max-width: 600px) {
+    .winter-intro {
+        padding: 35px 25px 40px;
     }
 
-    to {
-        transform: translateY(200px);
+    .winter-intro .hero-subtitle {
+        font-size: 16px;
     }
-}
 
-/* =========================================
-   TYPOGRAFIE
-   ========================================= */
+    .winter-intro .event-date {
+        font-size: 13px;
 
-h1, h2, h3, h4 {
-    font-family: 'Cinzel', Georgia, serif;
-    color: var(--gold-light);
-    line-height: 1.35;
-    font-weight: 600;
-}
-
-h1 {
-    font-size: clamp(2rem, 5vw, 3.8rem);
-    margin: 15px 0;
-    text-shadow: 0 0 30px rgba(201, 166, 107, 0.2);
-}
