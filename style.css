@@ -1666,3 +1666,38 @@ footer {
         font-size: 0.85rem;
     }
 }
+
+/* =========================================
+   WINTER SCRAPBOOK – PERGAMENT
+   ========================================= */
+
+body {
+    background-color: #f5ebdd;
+    background-image: url("winterhaven-paper.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Übergang unterhalb des Banners */
+
+.hero {
+    background-color: #f5ebdd;
+    background-image: linear-gradient(
+        180deg,
+        #f5ebdd,
+        #f3e4cd
+    );
+    border-bottom: 3px double #b89559;
+}
+
+/* Smartphone-Anpassung */
+
+@media (max-width: 768px) {
+    body {
+        background-size: cover;
+        background-position: center;
+        background-attachment: scroll;
+    }
+}
